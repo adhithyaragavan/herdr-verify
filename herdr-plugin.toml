@@ -1,0 +1,43 @@
+id = "adhithyaragavan.verify"
+name = "verify"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "When a watched agent finishes a turn, run the project's checks and send any failure straight back to it."
+platforms = ["macos", "linux"]
+
+# Needs cargo on the machine that installs the plugin. `herdr plugin link` skips this:
+# run `cargo build --release` yourself when developing locally.
+[[build]]
+command = ["cargo", "build", "--release", "--locked"]
+
+# Every status change of every agent pane lands here. The binary ignores panes you
+# are not watching and anything that is not a finished turn (working -> idle/done).
+[[events]]
+on = "pane.agent_status_changed"
+command = ["target/release/herdr-verify", "event"]
+
+[[actions]]
+id = "watch"
+title = "verify: watch / unwatch this agent"
+contexts = ["pane"]
+command = ["target/release/herdr-verify", "toggle"]
+
+[[actions]]
+id = "run"
+title = "verify: run checks now"
+contexts = ["pane"]
+command = ["target/release/herdr-verify", "run"]
+
+[[actions]]
+id = "last"
+title = "verify: show last result"
+contexts = ["pane", "workspace"]
+command = ["target/release/herdr-verify", "open-last"]
+
+[[panes]]
+id = "last"
+title = "verify: last result"
+placement = "popup"
+width = "80%"
+height = "80%"
+command = ["target/release/herdr-verify", "show-last"]

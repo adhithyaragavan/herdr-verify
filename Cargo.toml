@@ -1,0 +1,16 @@
+[package]
+name = "herdr-verify"
+version = "0.1.0"
+edition = "2021"
+description = "herdr plugin: when an agent finishes a turn, run your checks and send failures back to it"
+license = "MIT"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+[profile.release]
+strip = true
+lto = "thin"
